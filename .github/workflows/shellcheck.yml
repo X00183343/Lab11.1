@@ -1,0 +1,18 @@
+name: Shell Script CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.sh'
+      - '.github/workflows/shellcheck.yml'
+
+jobs:
+  syntax-check:
+    name: Bash syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check syntax of all .sh files
+        run: |
+          find . -name "*.sh" -not -path "./.git/*" -print0 | xargs -0 -n1 bash -n
