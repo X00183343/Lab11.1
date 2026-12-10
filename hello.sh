@@ -1,6 +1,6 @@
 
 #!/bin/bash
-echo "Hello from CS lab script"
+echo "Hello this is the final test"
 
     if [ $# == 1 ] 
 
